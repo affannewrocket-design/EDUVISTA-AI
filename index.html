@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1220"><title>EDUVISTA AI — Learning Space</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+</head>
+<body>
+<header class="top"><div class="brand"><span class="logo">E</span><div><b>EDUVISTA AI</b><small>A learning platform</small></div></div><button class="ghost" id="navLibrary">My Library</button></header>
+<main>
+<section id="home" class="screen active">
+  <p class="eyebrow">YOUR PERSONAL LEARNING SPACE</p><h1>Learn smarter.<br><span>Remember longer.</span></h1>
+  <div class="hero card"><div><span class="tag">SMART STUDY CYCLE</span><h2>Learn → Understand → Practice → Recall → Exam</h2><p>Import a textbook PDF. EDUVISTA will read selectable text, find chapter headings and create a study workspace in your browser.</p><button class="primary" id="chooseHome">＋ Import Book (PDF)</button><input id="fileHome" type="file" accept="application/pdf" hidden></div><div class="heroicon">✦</div></div>
+  <div class="stats"><div class="card stat"><b id="bookCount">0</b><small>My books</small></div><div class="card stat"><b id="chapterCount">0</b><small>Chapters</small></div><div class="card stat"><b id="stageCount">0</b><small>Stages done</small></div></div>
+  <h2 class="sectiontitle">Continue learning</h2><div id="recent" class="list empty">Your library is empty. Import a PDF to begin.</div>
+  <p class="note">Your PDF and study progress stay in this browser on this device. This website version does not change or replace the original Android app.</p>
+</section>
+<section id="library" class="screen">
+  <div class="heading"><div><p class="eyebrow">YOUR BOOKS</p><h1>My Library</h1></div><button class="primary" id="chooseLib">＋ Import</button><input id="fileLib" type="file" accept="application/pdf" hidden></div>
+  <input class="search" id="search" placeholder="Search books…"><div class="filters"><button class="chip selected" data-sort="recent">Recent</button><button class="chip" data-sort="az">A–Z</button></div>
+  <div id="libraryList" class="list empty">No books added yet.</div>
+</section>
+<section id="book" class="screen">
+  <button class="back" data-back="library">← My Library</button><p class="eyebrow">BOOK CHAPTERS</p><h1 id="bookTitle">Book</h1><p class="muted">Choose a chapter. Each chapter has six learning stages.</p><div id="chapters" class="list"></div>
+</section>
+<section id="learn" class="screen">
+  <button class="back" data-back="book">← Chapters</button><p class="eyebrow" id="learnBook"></p><h1 id="chapterTitle">Chapter</h1>
+  <div class="progressline"><span id="progressText">0 of 6 stages completed</span><div class="bar"><i id="progressBar"></i></div></div>
+  <nav class="stages" id="stageNav"></nav><article id="stageContent" class="card stagebody"></article>
+</section>
+</main>
+<div id="toast" class="toast"></div>
+<script src="app.js"></script>
+</body></html>
